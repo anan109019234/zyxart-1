@@ -1,0 +1,26 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import { projects } from '../../data/db.ts';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+---
+<MainLayout title={project.title}>
+    <section>
+        <div class="reveal active-reveal">
+            <a href="/#projects" style="color: inherit; text-decoration: none; opacity: 0.5;">← Back</a>
+            <h1 style="font-size: 4rem; margin: 2rem 0 1rem 0;">{project.title}</h1>
+            <p style="font-size: 1.2rem; opacity: 0.7;">{project.desc}</p>
+            <img src={project.image} style="width: 100%; height: 60vh; object-fit: cover; border-radius: 32px; margin: 3rem 0;" />
+            <div style="max-width: 800px; margin: 0 auto;">
+                <h2 class="serif">About Project</h2>
+                <p style="margin: 1.5rem 0; line-height: 1.8;">{project.fullDesc}</p>
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 2rem;">
+                    {project.tools.map(t => <span style="background: var(--text); color: var(--bg); padding: 8px 20px; border-radius: 50px;">{t}</span>)}
+                </div>
+            </div>
+        </div>
+    </section>
+</MainLayout>
